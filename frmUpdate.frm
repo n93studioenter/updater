@@ -354,10 +354,52 @@ Private Sub Form_Load()
     Dim p13c As String
     Dim p14 As String
     Dim p14c As String
+
+    Dim closexml1 As String
+    Dim closexml1c As String
+    Dim closexml2 As String
+    Dim closexml2c As String
     'Copy tool
     If isDownload = True Then
+        closexml1 = destFolder & "\Tools\Debug\ClosedXML.pdb"
+        closexml1c = uncPath & "\Tools\Debug\ClosedXML.pdb"
+
+        If Dir(closexml1c) <> "" Then
+            ' N?u file dích dã t?n t?i thì m?i xóa
+            If Dir(closexml1) <> "" Then
+                Kill closexml1
+            End If
+            ' Luôn copy
+            FileCopy closexml1c, closexml1
+        Else
+            MsgBox closexml1c & " Khong ton tai"
+        End If
+
+        closexml2 = destFolder & "\Tools\Debug\ClosedXML.dll"
+        closexml2c = uncPath & "\Tools\Debug\ClosedXML.dll"
+
+        If Dir(closexml1c) <> "" Then
+            ' N?u file dích dã t?n t?i thì m?i xóa
+            If Dir(closexml2) <> "" Then
+                Kill closexml2
+            End If
+            ' Luôn copy
+            FileCopy closexml2c, closexml2
+        Else
+            MsgBox closexml2c & " Khong ton tai"
+        End If
+
         p1 = destFolder & "\Tools\Debug\SaovietTax.exe"
         p1c = uncPath & "\Tools\Debug\SaovietTax.exe"
+
+        ' L?y tên exe
+        Dim exeName As String
+        exeName = GetFileName(p1)
+
+        ' Kill process tru?c
+        KillProcessByName exeName
+
+        Sleep 2000    ' d?i process t?t h?n
 
         If Dir(p1) <> "" Then
             Kill p1
